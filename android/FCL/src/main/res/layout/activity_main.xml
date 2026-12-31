@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    android:transitionName="background"
+    tools:context=".activity.MainActivity">
+
+    <VideoView
+        android:id="@+id/video_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone" />
+
+    <!-- 左侧栏：对齐 Win 版 MainWindow.xaml（220 宽白底，标题 25sp，文字导航，底部账户 + 启动游戏） -->
+    <LinearLayout
+        android:id="@+id/left_menu"
+        android:layout_width="220dp"
+        android:layout_height="0dp"
+        android:background="#FFFFFF"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/fhm_sidebar_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="26dp"
+            android:includeFontPadding="false"
+            android:text="繁花梦"
+            android:textColor="#1A1A1A"
+            android:textSize="25sp"
+            android:textStyle="bold" />
+
+        <ScrollView android:layout_width="match_parent" android:layout_height="0dp"
+            android:layout_weight="1" android:fillViewport="false" android:scrollbars="vertical">
+        <LinearLayout
+            android:id="@+id/fhm_nav_panel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="10dp"
+            android:orientation="vertical">
+
+            <com.tungsten.fcl.ui.main.FhmNavView
+                android:id="@+id/home"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                app:fhmNavIcon="@drawable/ic_baseline_home_24"
+                app:fhmNavLabel="主页" />
+
+            <com.tungsten.fcl.ui.main.FhmNavView
+                android:id="@+id/profile"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="1dp"
+                app:fhmNavIcon="@drawable/ic_baseline_account_circle_24"
+                app:fhmNavLabel="个人主页" />
+
+            <com.tungsten.fcl.ui.main.FhmNavView
+                android:id="@+id/changelog"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="1dp"
+                app:fhmNavIcon="@drawable/ic_baseline_update_24"
+                app:fhmNavLabel="服务器更新日志" />
+
+            <com.tungsten.fcl.ui.main.FhmNavView android:id="@+id/fhm_appeal"
+                android:layout_width="match_parent" android:layout_height="42dp" android:layout_marginTop="1dp"
+                app:fhmNavIcon="@drawable/ic_fhm_appeal" app:fhmNavLabel="作弊封禁申诉" />
+            <com.tungsten.fcl.ui.main.FhmNavView
+                android:id="@+id/setting"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="1dp"
+                app:fhmNavIcon="@drawable/ic_baseline_settings_24"
+                app:fhmNavLabel="设置" />
+
+            <com.tungsten.fcl.ui.main.FhmNavView
+                android:id="@+id/about"
+                android:layout_width="match_parent"
+                android:layout_height="42dp"
+                android:layout_marginTop="1dp"
+                app:fhmNavIcon="@drawable/ic_baseline_info_24"
+                app:fhmNavLabel="关于" />
+
+        </LinearLayout>
+        </ScrollView>
+
+
+        <!-- 版本行：移动端切换版本的入口（Win 版没有，放这里尽量不打断版式） -->
+        <LinearLayout
+            android:id="@+id/fhm_version_row"
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp">
+
+            <TextView
+                android:id="@+id/fhm_version_text"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:includeFontPadding="false"
+                android:singleLine="true"
+                android:text="—"
+                android:textColor="#4B5563"
+                android:textSize="12sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:includeFontPadding="false"
+                android:text="›"
+                android:textColor="#9CA3AF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- 账户卡：对齐 Win 版 AccountCard（32 头像 + 名字 + 类型） -->
+        <LinearLayout
+            android:id="@+id/account"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:background="?android:attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp">
+
+            <com.tungsten.fcllibrary.component.view.FCLImageView
+                android:id="@+id/avatar"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:focusable="true"
+                android:stateListAnimator="@xml/anim_scale_large" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <com.tungsten.fcllibrary.component.view.FCLTextView
+                    android:id="@+id/account_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:singleLine="true"
+                    android:text="@string/account_state_no_account"
+                    android:textColor="#1A1A1A"
+                    android:textSize="12.5sp"
+                    android:textStyle="bold" />
+
+                <com.tungsten.fcllibrary.component.view.FCLTextView
+                    android:id="@+id/account_hint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:singleLine="true"
+                    android:text="@string/account_state_add"
+                    android:textColor="#9CA3AF"
+                    android:textSize="11sp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- 启动按钮：Win 版 SidebarLaunch，高 42、主色、圆角 8 -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/start"
+            android:layout_width="match_parent"
+            android:layout_height="42dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="18dp"
+            android:background="@drawable/bg_fhm_btn_primary"
+            android:clickable="true"
+            android:focusable="true"
+            android:stateListAnimator="@xml/anim_scale">
+
+            <ImageView
+                android:id="@+id/icon_start"
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:src="@drawable/ic_start"
+                android:tint="#FFFFFF"
+                app:layout_constraintBottom_toBottomOf="@id/text_start"
+                app:layout_constraintEnd_toStartOf="@id/text_start"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="@id/text_start" />
+
+            <com.tungsten.fcllibrary.component.view.FCLTextView
+                android:id="@+id/text_start"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="7dp"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:text="启动游戏"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/icon_start"
+                app:layout_constraintTop_toTopOf="parent" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </LinearLayout>
+
+    <View
+        android:id="@+id/left_menu_divider"
+        android:layout_width="1dp"
+        android:layout_height="0dp"
+        android:background="#E4E6EB"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/left_menu"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 右侧面板：Win 版没有，默认隐藏；双指滑动可唤出，保留版本卡片等原功能 -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/right_menu"
+        android:layout_width="252dp"
+        android:layout_height="match_parent"
+        android:background="#FFFFFF"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <View
+            android:id="@+id/right_menu_divider"
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:background="#E4E6EB"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/right_menu_content"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <com.mio.ui.view.WaveProgressView
+                android:id="@+id/download_wave_progress"
+                android:layout_width="0dp"
+                android:layout_height="24dp"
+                android:layout_marginHorizontal="14dp"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/version_card"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="12dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_fhm_version_card"
+                android:clickable="true"
+                android:focusable="true"
+                android:paddingStart="10dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="4dp"
+                android:paddingBottom="10dp"
+                android:stateListAnimator="@xml/anim_scale"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/download_wave_progress">
+
+                <com.tungsten.fcllibrary.component.view.FCLImageView
+                    android:id="@+id/icon"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:scaleType="fitCenter"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <com.tungsten.fcllibrary.component.view.FCLTextView
+                    android:id="@+id/version_name"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:ellipsize="marquee"
+                    android:includeFontPadding="false"
+                    android:marqueeRepeatLimit="marquee_forever"
+                    android:singleLine="true"
+                    android:textColor="#1A1A1A"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    app:layout_constraintEnd_toStartOf="@id/go_setting"
+                    app:layout_constraintStart_toEndOf="@id/icon"
+                    app:layout_constraintTop_toTopOf="parent"
+                    tools:text="1.21.1-Forge" />
+
+                <com.tungsten.fcllibrary.component.view.FCLTextView
+                    android:id="@+id/version_hint"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:ellipsize="end"
+                    android:includeFontPadding="false"
+                    android:singleLine="true"
+                    android:textColor="#6F7580"
+                    android:textSize="10.5sp"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/go_setting"
+                    app:layout_constraintStart_toEndOf="@id/icon"
+                    app:layout_constraintTop_toBottomOf="@id/version_name"
+                    tools:text="1.21.1, Forge:47.2.0" />
+
+                <com.tungsten.fcllibrary.component.view.FCLImageButton
+                    android:id="@+id/go_setting"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
+                    android:src="@drawable/ic_baseline_settings_24"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:no_padding="true"
+                    app:use_theme_color="true" />
+
+                <com.tungsten.fcllibrary.component.view.FCLProgressBar
+                    android:id="@+id/version_progress"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:orientation="horizontal"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <com.mio.ui.view.DownloadSlidePanel
+            android:id="@+id/download_panel"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:visibility="invisible"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/ui_layout"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        app:layout_constraintEnd_toStartOf="@id/right_menu"
+        app:layout_constraintStart_toEndOf="@id/left_menu" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,57 @@
+plugins {
+    // 26.1 起 Minecraft 不再混淆，必须用 fabric-loom 而不是 fabric-loom-remap
+    id 'net.fabricmc.fabric-loom' version '1.15.3'
+    id 'java'
+}
+
+version = '1.0.0'
+group = 'cn.mcfhm'
+base {
+    archivesName = 'fhm-client'
+}
+
+repositories {
+    maven { url = 'https://maven.fabricmc.net/' }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:26.3"
+    implementation "net.fabricmc:fabric-loader:0.19.5"
+    implementation "net.fabricmc.fabric-api:fabric-api:0.166.2+26.3"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('fabric.mod.json') {
+        expand 'version': project.version
+    }
+}
+
+jar {
+    from('LICENSE') {
+        rename { "${it}_${base.archivesName.get()}" }
+    }
+}
+
+// 本地联调：启动开发客户端并直连本机服务器
+loom {
+    runs {
+        client {
+            client()
+            programArgs '--username', 'FHMTest', '--quickPlayMultiplayer', '127.0.0.1:25565'
+        }
+    }
+}

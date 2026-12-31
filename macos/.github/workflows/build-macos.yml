@@ -1,0 +1,32 @@
+name: build-macos
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: macos-14
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x64]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build ${{ matrix.arch }}
+        run: |
+          chmod +x packaging/build-macos.sh
+          ./packaging/build-macos.sh ${{ matrix.arch }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FhmLauncher-macOS-${{ matrix.arch }}
+          path: artifacts/FhmLauncher-macOS-${{ matrix.arch }}.zip
+          if-no-files-found: error

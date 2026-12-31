@@ -1,0 +1,432 @@
+<UserControl x:Class="FhmLauncher.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="SubNavBtn" TargetType="Button">
+            <Setter Property="Height" Value="34"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{StaticResource Text2}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="7"
+                                SnapsToDevicePixels="True" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{StaticResource HoverBg}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SegBtn" TargetType="Button">
+            <Setter Property="Height" Value="24"/>
+            <Setter Property="Width" Value="38"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="Foreground" Value="{StaticResource Text2}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="6"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="{DynamicResource HoverBg}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SettingRow" TargetType="Border">
+            <Setter Property="BorderBrush" Value="{StaticResource Hairline}"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="Padding" Value="0,16"/>
+            <Setter Property="MinHeight" Value="64"/>
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <Grid>
+            <TextBlock Style="{StaticResource PageTitle}" Text="设置"/>
+            <Button Style="{StaticResource BtnPlain}" Content="恢复默认" HorizontalAlignment="Right"
+                    VerticalAlignment="Center" FontSize="12" Foreground="{StaticResource Text2}" Padding="0"
+                    Click="ResetDefaults_Click" ToolTip="恢复内存、分辨率、JVM 与自动连接的默认值"/>
+        </Grid>
+
+        <Grid Margin="0,28,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="168"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 二级导航：纯文字列表，无卡片 -->
+            <StackPanel Grid.Column="0" Margin="0,0,36,0">
+                <StackPanel x:Name="SubNavPanel">
+                    <Button x:Name="NavLaunch" Tag="launch" Style="{StaticResource SubNavBtn}"
+                            Background="{StaticResource PrimarySoft}" Foreground="{StaticResource PrimaryText}"
+                            FontWeight="SemiBold" Content="启动" Click="SubNav_Click"/>
+                    <Button Tag="download" Style="{StaticResource SubNavBtn}" Content="下载" Click="SubNav_Click"/>
+                    <Button Tag="ui" Style="{StaticResource SubNavBtn}" Content="界面与行为" Click="SubNav_Click"/>
+                    <Button Tag="tools" Style="{StaticResource SubNavBtn}" Content="工具" Click="SubNav_Click"/>
+                </StackPanel>
+            </StackPanel>
+
+            <Grid Grid.Column="1">
+                <!-- 启动 -->
+                <StackPanel x:Name="PanelLaunch">
+                    <Border Style="{StaticResource SettingRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="304"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="玩家名" FontSize="13" Foreground="{StaticResource Text}"/>
+                                <Button Style="{StaticResource InfoDot}" Content="?" Margin="8,1,0,0" VerticalAlignment="Center"
+                                        ToolTip="由 Microsoft 正版账户决定，不可手动修改"/>
+                            </StackPanel>
+                            <TextBox x:Name="PlayerNameBox" Grid.Column="1" Style="{StaticResource FlatText}" IsReadOnly="True"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- 游戏版本：改由整合包安装流程自动装配，手动版本入口已移除 -->
+                    <Grid x:Name="VersionRow" Visibility="Collapsed">
+                        <ComboBox x:Name="VersionCombo" Style="{StaticResource FlatCombo}"/>
+                        <TextBlock x:Name="VersionHint" Text="已安装 0 个版本"/>
+                    </Grid>
+
+                    <Border Style="{StaticResource SettingRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="304"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="Java 运行时" FontSize="13" Foreground="{StaticResource Text}"/>
+                                <Button Style="{StaticResource InfoDot}" Content="?" Margin="8,1,0,0" VerticalAlignment="Center"
+                                        ToolTip="按游戏版本自动匹配推荐运行时；自动检测不到时可手动指定 java.exe 路径"/>
+                            </StackPanel>
+                            <Grid Grid.Column="1">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <ComboBox x:Name="JavaCombo" Grid.Column="0" Style="{StaticResource FlatCombo}" HorizontalAlignment="Stretch"/>
+                                <Button Grid.Column="1" Style="{StaticResource BtnGhost}" Content="扫描本机" Height="32" Margin="8,0,0,0"
+                                        VerticalAlignment="Center" Click="ScanJava_Click"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource SettingRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="304"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="游戏内存" FontSize="13" Foreground="{StaticResource Text}"/>
+                                <Button Style="{StaticResource InfoDot}" Content="?" Margin="8,1,0,0" VerticalAlignment="Center"
+                                        ToolTip="上限取本机实测物理内存；1.21+ 建议 4G 以上，大型整合包可继续上调"/>
+                            </StackPanel>
+                            <Grid Grid.Column="1">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Border Grid.Row="0" Background="{DynamicResource SegmentBg}" CornerRadius="8" Padding="2" HorizontalAlignment="Left">
+                                    <StackPanel Orientation="Horizontal" x:Name="MemSeg">
+                                        <Button Tag="1024" Style="{StaticResource SegBtn}" Content="1G" Click="MemSeg_Click"/>
+                                        <Button Tag="2048" Style="{StaticResource SegBtn}" Content="2G" Click="MemSeg_Click"/>
+                                        <Button Tag="4096" Style="{StaticResource SegBtn}" Content="4G" Click="MemSeg_Click"/>
+                                        <Button Tag="6144" Style="{StaticResource SegBtn}" Content="6G" Click="MemSeg_Click"/>
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock x:Name="MemVal" Grid.Row="0" Style="{StaticResource CaptionText}"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center" Text="2048 MB"/>
+                                <Slider x:Name="MemRange" Grid.Row="1" Style="{StaticResource FlatSlider}" Minimum="512" Maximum="8192"
+                                        TickFrequency="256" IsSnapToTickEnabled="True" Margin="0,12,0,0"
+                                        ValueChanged="MemRange_ValueChanged"/>
+                            </Grid>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource SettingRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="304"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="窗口分辨率" FontSize="13" Foreground="{StaticResource Text}"/>
+                                <Button Style="{StaticResource InfoDot}" Content="?" Margin="8,1,0,0" VerticalAlignment="Center"
+                                        ToolTip="游戏窗口的初始尺寸；勾选全屏启动后该项不生效"/>
+                            </StackPanel>
+                            <ComboBox x:Name="ResCombo" Grid.Column="1" Style="{StaticResource FlatCombo}" Width="152"
+                                      HorizontalAlignment="Right">
+                                <ComboBoxItem Content="1280 × 720"/>
+                                <ComboBoxItem Content="1600 × 900"/>
+                                <ComboBoxItem Content="1920 × 1080"/>
+                                <ComboBoxItem Content="854 × 480"/>
+                            </ComboBox>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource SettingRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="304"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="全屏启动" FontSize="13" Foreground="{StaticResource Text}"/>
+                                <Button Style="{StaticResource InfoDot}" Content="?" Margin="8,1,0,0" VerticalAlignment="Center"
+                                        ToolTip="每次启动都以全屏进入游戏；全屏下无法切换窗口，排查问题时建议先关掉"/>
+                            </StackPanel>
+                            <ToggleButton x:Name="FullscreenToggle" AutomationProperties.Name="全屏启动" Grid.Column="1" Style="{StaticResource Switch}"
+                                          HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource SettingRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="304"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="JVM 参数" FontSize="13" Foreground="{StaticResource Text}"/>
+                                <Button Style="{StaticResource InfoDot}" Content="?" Margin="8,1,0,0" VerticalAlignment="Center"
+                                        ToolTip="留空使用内置默认；常用示例 -XX:+UseG1GC -Dfile.encoding=UTF-8"/>
+                            </StackPanel>
+                            <TextBox x:Name="JvmArgsBox" Grid.Column="1" Style="{StaticResource FlatText}"
+                                     TextChanged="JvmArgs_Changed"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource SettingRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="304"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="启动前内存优化" FontSize="13" Foreground="{StaticResource Text}"/>
+                                <Button Style="{StaticResource InfoDot}" Content="?" Margin="8,1,0,0" VerticalAlignment="Center"
+                                        ToolTip="启动前压缩后台进程工作集。开着会让游戏重新读盘，启动更慢，一般建议关掉"/>
+                            </StackPanel>
+                            <ToggleButton x:Name="MemoryTrimToggle" AutomationProperties.Name="启动前内存优化" Grid.Column="1" Style="{StaticResource Switch}"
+                                          HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource SettingRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="304"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="启动后自动连接服务器" FontSize="13" Foreground="{StaticResource Text}"/>
+                                <Button Style="{StaticResource InfoDot}" Content="?" Margin="8,1,0,0" VerticalAlignment="Center"
+                                        ToolTip="经启动参数内置实现，地址固定为 mcfhm.cn，进入主界面后自动连接"/>
+                            </StackPanel>
+                            <ToggleButton x:Name="AutoConnectToggle" AutomationProperties.Name="启动后自动连接服务器" Grid.Column="1" Style="{StaticResource Switch}"
+                                          HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <Border Style="{StaticResource SettingRow}" BorderThickness="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="游戏数据目录" FontSize="13" Foreground="{StaticResource Text}"/>
+                                <Button x:Name="DataDirDot" Style="{StaticResource InfoDot}" Content="?" Margin="8,1,0,0"
+                                        VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Style="{StaticResource BtnGhost}" Content="打开文件夹"
+                                    VerticalAlignment="Center" Click="OpenDataFolder_Click"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <!-- 下载（整合包） -->
+                <StackPanel x:Name="PanelDownload" Visibility="Collapsed">
+                    <ContentControl x:Name="DownloadHost"/>
+                </StackPanel>
+
+                <!-- 界面与行为 -->
+                <StackPanel x:Name="PanelInterface" Visibility="Collapsed">
+                    <Border Style="{StaticResource SettingRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="夜间模式" FontSize="13" Foreground="{DynamicResource Text}"/>
+                                <Button Style="{StaticResource InfoDot}" Content="?" Margin="8,1,0,0" VerticalAlignment="Center"
+                                        ToolTip="深色界面；切换后重启启动器生效"/>
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" x:Name="ThemeToggle" AutomationProperties.Name="夜间模式" Style="{StaticResource Switch}"
+                                          VerticalAlignment="Center" Checked="ThemeToggle_Changed" Unchecked="ThemeToggle_Changed"/>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource SettingRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="减少动效" FontSize="13" Foreground="{DynamicResource Text}"/>
+                                <Button Style="{StaticResource InfoDot}" Content="?" Margin="8,1,0,0" VerticalAlignment="Center"
+                                        ToolTip="关闭页面切换与对话框的淡入动画，适合远程桌面或低性能设备"/>
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" x:Name="MotionToggle" AutomationProperties.Name="减少动效" Style="{StaticResource Switch}"
+                                          VerticalAlignment="Center" Checked="MotionToggle_Changed" Unchecked="MotionToggle_Changed"/>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource SettingRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="窗口置顶" FontSize="13" Foreground="{DynamicResource Text}"/>
+                                <Button Style="{StaticResource InfoDot}" Content="?" Margin="8,1,0,0" VerticalAlignment="Center"
+                                        ToolTip="启动器始终显示在其他窗口上方，状态在下次启动时保留"/>
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" x:Name="TopmostToggle" AutomationProperties.Name="窗口置顶" Style="{StaticResource Switch}"
+                                          VerticalAlignment="Center" Checked="TopmostToggle_Changed" Unchecked="TopmostToggle_Changed"/>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource SettingRow}" BorderThickness="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="Rust 下载器" FontSize="13" Foreground="{DynamicResource Text}"/>
+                                <Button Style="{StaticResource InfoDot}" Content="?" Margin="8,1,0,0" VerticalAlignment="Center"
+                                        ToolTip="资源文件改用 Rust 核心（fhm_core.dll）并发下载；关闭或 dll 缺失时自动回退内置下载器。游戏仍由 Java 启动"/>
+                            </StackPanel>
+                            <ToggleButton Grid.Column="1" x:Name="RustCoreToggle" AutomationProperties.Name="Rust 下载器" Style="{StaticResource Switch}"
+                                          VerticalAlignment="Center" Checked="RustCoreToggle_Changed" Unchecked="RustCoreToggle_Changed"/>
+                        </Grid>
+                    </Border>
+                </StackPanel>
+
+                <!-- 工具 -->
+                <StackPanel x:Name="PanelTools" Visibility="Collapsed">
+                    <Border Style="{StaticResource SettingRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock Text="游戏目录" FontSize="13" Foreground="{StaticResource Text}"/>
+                                <TextBlock x:Name="GameDirText" Style="{StaticResource CaptionText}" Margin="0,5,24,0"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Style="{StaticResource BtnGhost}" Content="打开"
+                                    VerticalAlignment="Center" Click="OpenGameFolder_Click"/>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource SettingRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="游戏文件" FontSize="13" Foreground="{StaticResource Text}"/>
+                                <Button Style="{StaticResource InfoDot}" Content="?" Margin="8,1,0,0" VerticalAlignment="Center"
+                                        ToolTip="校验客户端、依赖库和资源；损坏的文件会重新下载，存档不受影响"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Style="{StaticResource BtnGhost}" Content="校验/修复"
+                                    VerticalAlignment="Center" Click="RepairGameFiles_Click"/>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource SettingRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock Text="启动器目录" FontSize="13" Foreground="{StaticResource Text}"/>
+                                <TextBlock x:Name="LauncherDirText" Style="{StaticResource CaptionText}" Margin="0,5,24,0"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Style="{StaticResource BtnGhost}" Content="打开"
+                                    VerticalAlignment="Center" Click="OpenLauncherFolder_Click"/>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource SettingRow}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                <TextBlock Text="日志目录" FontSize="13" Foreground="{StaticResource Text}"/>
+                                <TextBlock x:Name="LogDirText" Style="{StaticResource CaptionText}" Margin="0,5,24,0"
+                                           TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Style="{StaticResource BtnGhost}" Content="打开"
+                                    VerticalAlignment="Center" Click="OpenLogFolder_Click"/>
+                        </Grid>
+                    </Border>
+                    <Border Style="{StaticResource SettingRow}" BorderThickness="0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="诊断信息" FontSize="13" Foreground="{StaticResource Text}"/>
+                                <Button Style="{StaticResource InfoDot}" Content="?" Margin="8,1,0,0" VerticalAlignment="Center"
+                                        ToolTip="版本、Java、目录与最近一次启动记录，复制后可发给服主排查"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Style="{StaticResource BtnGhost}" Content="复制"
+                                    VerticalAlignment="Center" Click="CopyDiagnostics_Click"/>
+                        </Grid>
+                    </Border>
+
+                    <TextBlock Style="{StaticResource CaptionText}" Text="运行环境" Margin="0,26,0,0"/>
+                    <TextBlock x:Name="ToolsSummary" Margin="0,8,0,0" FontSize="11.5" Foreground="{StaticResource Text2}"
+                               TextWrapping="Wrap" LineHeight="19" FontWeight="Normal"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </StackPanel>
+</UserControl>
+

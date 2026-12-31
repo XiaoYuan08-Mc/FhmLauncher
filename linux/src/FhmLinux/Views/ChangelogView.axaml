@@ -1,0 +1,66 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="FhmLinux.Views.ChangelogView">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel MaxWidth="900" Margin="24,30,24,44" HorizontalAlignment="Stretch" Spacing="18">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="5">
+          <TextBlock Classes="h1" Text="繁花更新日志" />
+          <TextBlock Classes="caption" Text="版本更新与服务器变更，按时间倒序" />
+        </StackPanel>
+        <Button Grid.Column="1" Classes="btn ghost" Content="刷新" Command="{Binding RefreshCommand}"
+                Height="30" VerticalAlignment="Center" />
+      </Grid>
+
+      <ItemsControl ItemsSource="{Binding Releases}">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate>
+            <Border Classes="card" Padding="20,18" Margin="0,0,0,12">
+              <StackPanel Spacing="12">
+                <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                  <TextBlock Text="{Binding Version}" FontSize="16" FontWeight="SemiBold" />
+                  <Border Grid.Column="1" Classes="chip" Margin="9,0,0,0"
+                          Background="{DynamicResource PrimarySoftBrush}" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Label}" FontSize="10"
+                               Foreground="{DynamicResource PrimaryTextBrush}" />
+                  </Border>
+                  <TextBlock Grid.Column="2" Text="{Binding Date}" Classes="caption" Margin="12,0,0,0"
+                             VerticalAlignment="Center" />
+                  <Border Grid.Column="3" Classes="chip" IsVisible="{Binding IsCurrent}"
+                          Background="{DynamicResource GreenSoftBrush}" VerticalAlignment="Center">
+                    <TextBlock Text="当前版本" FontSize="10" Foreground="{DynamicResource GreenBrush}" />
+                  </Border>
+                </Grid>
+
+                <Border Height="1" Background="{DynamicResource HairlineBrush}" />
+
+                <ItemsControl ItemsSource="{Binding Items}">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <Grid ColumnDefinitions="Auto,*" Margin="0,4">
+                        <Border Background="{Binding TypeBg}" CornerRadius="4" Padding="6,2"
+                                VerticalAlignment="Top" Margin="0,1,0,0">
+                          <TextBlock Text="{Binding TypeText}" FontSize="10" Foreground="{Binding TypeBrush}" />
+                        </Border>
+                        <TextBlock Grid.Column="1" Text="{Binding Text}" Margin="10,0,0,0"
+                                   FontSize="12.5" TextWrapping="Wrap"
+                                   Foreground="{DynamicResource Text2Brush}" />
+                      </Grid>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+
+      <Border Classes="sink" Padding="20,18" IsVisible="{Binding IsEmpty}">
+        <StackPanel Spacing="6">
+          <TextBlock Text="暂时没有更新记录" FontSize="13" FontWeight="Medium" />
+          <TextBlock Text="服务端配置里添加 changelog 后会自动显示在这里。" Classes="caption" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

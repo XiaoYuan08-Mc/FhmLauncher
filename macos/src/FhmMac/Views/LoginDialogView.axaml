@@ -1,0 +1,55 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="FhmMac.Views.LoginDialogView">
+  <Border Width="474" Background="{DynamicResource CardBgBrush}" CornerRadius="18"
+          BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1"
+          BoxShadow="0 26 70 0 #3D000000" Padding="26,24">
+    <StackPanel Spacing="15">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource PrimarySoftBrush}">
+          <TextBlock Text="◈" FontSize="16" Foreground="{DynamicResource PrimaryTextBrush}"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+        <StackPanel Grid.Column="1" Margin="12,0,8,0" Spacing="3">
+          <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding Subtitle}" FontSize="11.5" TextWrapping="Wrap"
+                     Foreground="{DynamicResource Text3Brush}" />
+        </StackPanel>
+        <Button Grid.Column="2" Classes="iconbtn" Content="✕" Command="{Binding CancelCommand}"
+                VerticalAlignment="Top" />
+      </Grid>
+
+      <StackPanel Spacing="8">
+        <TextBlock Text="1  在浏览器打开下面的链接" FontSize="11.5" Foreground="{DynamicResource Text2Brush}" />
+        <TextBlock Text="{Binding VerificationUri}" FontSize="12" Classes="mono"
+                   Foreground="{DynamicResource PrimaryTextBrush}" />
+        <TextBlock Text="2  输入一次性代码完成登录" FontSize="11.5" Foreground="{DynamicResource Text2Brush}"
+                   Margin="0,4,0,0" />
+      </StackPanel>
+
+      <Border Classes="sink" CornerRadius="10" Padding="18,14" Background="{DynamicResource SinkStrongBrush}">
+        <StackPanel Spacing="4">
+          <TextBlock Text="{Binding UserCode}" FontSize="27" FontWeight="SemiBold"
+                     FontFamily="{DynamicResource MonoFont}" HorizontalAlignment="Center" />
+          <TextBlock Text="{Binding Countdown}" Classes="caption" HorizontalAlignment="Center" />
+        </StackPanel>
+      </Border>
+
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Classes="btn primary" Content="打开登录页面" Command="{Binding OpenBrowserCommand}" />
+        <Button Classes="btn ghost" Content="复制代码" Command="{Binding CopyCodeCommand}" />
+      </StackPanel>
+
+      <ProgressBar IsIndeterminate="True" IsVisible="{Binding Busy}" Height="4" />
+
+      <TextBlock Text="{Binding Status}" FontSize="11.5" TextWrapping="Wrap"
+                 Foreground="{DynamicResource Text3Brush}" />
+
+      <Border Height="1" Background="{DynamicResource HairlineBrush}" />
+
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Classes="btn ghost" Content="取消登录" Command="{Binding CancelCommand}" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

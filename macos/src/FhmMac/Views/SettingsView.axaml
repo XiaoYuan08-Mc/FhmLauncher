@@ -1,0 +1,276 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="FhmMac.Views.SettingsView">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel MaxWidth="920" Margin="24,30,24,44" HorizontalAlignment="Stretch" Spacing="20">
+
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="5">
+          <TextBlock Classes="h1" Text="设置" />
+          <TextBlock Classes="caption" Text="启动参数、下载源与界面偏好，改动会立即保存" />
+        </StackPanel>
+        <Button Grid.Column="1" Classes="btn plain" Content="恢复默认" Command="{Binding ResetCommand}"
+                Height="30" VerticalAlignment="Center" Foreground="{DynamicResource Text3Brush}" />
+      </Grid>
+
+      <Grid ColumnDefinitions="156,*" ColumnSpacing="26">
+        <StackPanel Spacing="1">
+          <Button Classes="nav" Height="34" Content="启动" Classes.active="{Binding IsLaunchSection}"
+                  Command="{Binding SectionCommand}" CommandParameter="0" HorizontalContentAlignment="Left" />
+          <Button Classes="nav" Height="34" Content="下载" Classes.active="{Binding IsDownloadSection}"
+                  Command="{Binding SectionCommand}" CommandParameter="1" HorizontalContentAlignment="Left" />
+          <Button Classes="nav" Height="34" Content="界面与行为" Classes.active="{Binding IsUiSection}"
+                  Command="{Binding SectionCommand}" CommandParameter="2" HorizontalContentAlignment="Left" />
+          <Button Classes="nav" Height="34" Content="工具" Classes.active="{Binding IsToolSection}"
+                  Command="{Binding SectionCommand}" CommandParameter="3" HorizontalContentAlignment="Left" />
+        </StackPanel>
+
+        <!-- 启动 -->
+        <StackPanel Grid.Column="1" Spacing="14" IsVisible="{Binding IsLaunchSection}">
+          <Border Classes="card" Padding="20,18">
+            <StackPanel Spacing="15">
+              <TextBlock Classes="h3" Text="账户" />
+              <Grid ColumnDefinitions="150,*" RowDefinitions="Auto,Auto">
+                <TextBlock Text="玩家名" FontSize="12.5" VerticalAlignment="Center" />
+                <TextBox Grid.Column="1" Text="{Binding PlayerName, Mode=OneWay}" IsReadOnly="True"
+                         Classes="flat" Width="280" HorizontalAlignment="Left" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="来自 Microsoft 账户，启动时自动校验"
+                           Classes="small" Margin="0,5,0,0" />
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card" Padding="20,18">
+            <StackPanel Spacing="15">
+              <TextBlock Classes="h3" Text="Java 运行时" />
+              <Grid ColumnDefinitions="150,*">
+                <TextBlock Text="运行时" FontSize="12.5" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="1" Spacing="7">
+                  <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                    <ComboBox Classes="flat" ItemsSource="{Binding JavaOptions}"
+                              SelectedIndex="{Binding SelectedJavaIndex, Mode=TwoWay}" />
+                    <Button Grid.Column="1" Classes="btn ghost" Content="扫描" Command="{Binding ScanJavaCommand}"
+                            Height="34" />
+                    <Button Grid.Column="2" Classes="btn ghost" Content="选择…" Command="{Binding PickJavaCommand}"
+                            Height="34" />
+                  </Grid>
+                  <TextBlock Text="{Binding JavaHint}" Classes="small" />
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card" Padding="20,18">
+            <StackPanel Spacing="16">
+              <TextBlock Classes="h3" Text="性能与画面" />
+
+              <Grid ColumnDefinitions="150,*" RowDefinitions="Auto,Auto">
+                <TextBlock Text="游戏内存" FontSize="12.5" VerticalAlignment="Top" Margin="0,7,0,0" />
+                <StackPanel Grid.Column="1" Spacing="5">
+                  <Grid ColumnDefinitions="*,Auto" ColumnSpacing="14">
+                    <Slider Minimum="512" Maximum="{Binding MaxMemory}" Value="{Binding MemoryValue, Mode=TwoWay}"
+                            TickFrequency="256" IsSnapToTickEnabled="True" />
+                    <TextBlock Grid.Column="1" Text="{Binding MemoryText}" FontSize="12.5"
+                               FontWeight="Medium" Width="78" TextAlignment="Right" />
+                  </Grid>
+                  <TextBlock Text="{Binding MemoryCaption}" Classes="small" />
+                </StackPanel>
+              </Grid>
+
+              <Border Height="1" Background="{DynamicResource HairlineBrush}" />
+
+              <Grid ColumnDefinitions="150,*">
+                <TextBlock Text="窗口分辨率" FontSize="12.5" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="14">
+                  <ComboBox Classes="flat" ItemsSource="{Binding Resolutions}" Width="200"
+                            SelectedIndex="{Binding SelectedResolution, Mode=TwoWay}" />
+                  <CheckBox Content="全屏启动" IsChecked="{Binding Fullscreen, Mode=TwoWay}" />
+                </StackPanel>
+              </Grid>
+
+              <Grid ColumnDefinitions="150,*">
+                <TextBlock Text="进服行为" FontSize="12.5" VerticalAlignment="Center" />
+                <CheckBox Grid.Column="1" Content="启动后自动进入繁花梦服务器"
+                          IsChecked="{Binding AutoConnect, Mode=TwoWay}" />
+              </Grid>
+
+              <Grid ColumnDefinitions="150,*" RowDefinitions="Auto,Auto">
+                <TextBlock Text="JVM 参数" FontSize="12.5" VerticalAlignment="Top" Margin="0,8,0,0" />
+                <TextBox Grid.Column="1" Text="{Binding JvmArgs, Mode=TwoWay}" Classes="flat"
+                         Watermark="可选，例如 -XX:+UseZGC" AcceptsReturn="False" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Classes="small" Margin="0,5,0,0"
+                           Text="启动器已内置 G1 优化参数；这里只追加自定义参数。" />
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <!-- 下载 -->
+        <StackPanel Grid.Column="1" Spacing="14" IsVisible="{Binding IsDownloadSection}">
+          <Border Classes="card" Padding="20,18">
+            <StackPanel Spacing="15">
+              <TextBlock Classes="h3" Text="下载源" />
+              <Grid ColumnDefinitions="150,*">
+                <TextBlock Text="资源与依赖" FontSize="12.5" VerticalAlignment="Center" />
+                <ComboBox Grid.Column="1" Classes="flat" ItemsSource="{Binding DownloadSources}"
+                          SelectedIndex="{Binding SourceIndex, Mode=TwoWay}" Width="280" HorizontalAlignment="Left" />
+              </Grid>
+              <TextBlock Text="BMCLAPI 镜像对国内网络更稳；官方源适合排查镜像同步问题。下载会校验 SHA1。"
+                         Classes="small" Margin="150,0,0,0" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card" Padding="20,18">
+            <StackPanel Spacing="12">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="h3" Text="整合包" />
+                <Button Grid.Column="1" Classes="btn plain" Content="刷新" Height="24"
+                        Command="{Binding RefreshPacksCommand}" FontSize="11"
+                        Foreground="{DynamicResource PrimaryTextBrush}" />
+              </Grid>
+              <ItemsControl ItemsSource="{Binding Modpacks}">
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate>
+                    <Border BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="0,1,0,0"
+                            Padding="0,12">
+                      <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                        <Border Width="34" Height="34" CornerRadius="8"
+                                Background="{DynamicResource PrimarySoftBrush}" VerticalAlignment="Center">
+                          <TextBlock Text="▦" FontSize="14" Foreground="{DynamicResource PrimaryTextBrush}"
+                                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+                          <TextBlock Text="{Binding Name}" FontSize="12.5" FontWeight="Medium" />
+                          <TextBlock Text="{Binding Meta}" FontSize="10.5"
+                                     Foreground="{DynamicResource Text3Brush}" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Spacing="3" VerticalAlignment="Center"
+                                    HorizontalAlignment="Right">
+                          <TextBlock Text="{Binding Status}" FontSize="11" HorizontalAlignment="Right"
+                                     Foreground="{DynamicResource GreenBrush}" />
+                          <TextBlock Text="{Binding Size}" FontSize="10.5" HorizontalAlignment="Right"
+                                     Foreground="{DynamicResource Text3Brush}" />
+                        </StackPanel>
+                        <Button Grid.Column="3" Classes="btn ghost" Content="{Binding ButtonText}"
+                                Command="{Binding Command}" Height="30" VerticalAlignment="Center" />
+                      </Grid>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+              <Border Classes="sink" Padding="14,12" IsVisible="{Binding !HasModpacks}">
+                <TextBlock Text="服务端暂未下发整合包，启动时会自动安装原版 26.3。"
+                           Classes="caption" TextWrapping="Wrap" />
+              </Border>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card" Padding="20,18">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="h3" Text="下载缓存" />
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="{Binding CacheSize}" FontSize="17" FontWeight="SemiBold" />
+                  <TextBlock Text="整合包与 Java 安装包的本地缓存，可随时清理" Classes="small" />
+                </StackPanel>
+                <Button Grid.Column="1" Classes="btn ghost" Content="清理缓存"
+                        Command="{Binding ClearCacheCommand}" VerticalAlignment="Center" />
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <!-- 界面与行为 -->
+        <StackPanel Grid.Column="1" Spacing="14" IsVisible="{Binding IsUiSection}">
+          <Border Classes="card" Padding="20,18">
+            <StackPanel Spacing="16">
+              <TextBlock Classes="h3" Text="外观" />
+              <Grid ColumnDefinitions="150,*">
+                <TextBlock Text="主题" FontSize="12.5" VerticalAlignment="Center" />
+                <Border Grid.Column="1" Classes="sink" CornerRadius="8" Padding="3"
+                        HorizontalAlignment="Left" Background="{DynamicResource SinkStrongBrush}">
+                  <StackPanel Orientation="Horizontal" Spacing="2">
+                    <Button Classes="seg" Classes.active="{Binding IsThemeSystem}" Content="跟随系统"
+                            Command="{Binding SetThemeCommand}" CommandParameter="0" />
+                    <Button Classes="seg" Classes.active="{Binding IsThemeLight}" Content="浅色"
+                            Command="{Binding SetThemeCommand}" CommandParameter="1" />
+                    <Button Classes="seg" Classes.active="{Binding IsThemeDark}" Content="深色"
+                            Command="{Binding SetThemeCommand}" CommandParameter="2" />
+                  </StackPanel>
+                </Border>
+              </Grid>
+              <Grid ColumnDefinitions="150,*">
+                <TextBlock Text="动效" FontSize="12.5" VerticalAlignment="Center" />
+                <CheckBox Grid.Column="1" Content="减少动态效果" IsChecked="{Binding ReduceMotion, Mode=TwoWay}" />
+              </Grid>
+              <Grid ColumnDefinitions="150,*">
+                <TextBlock Text="窗口" FontSize="12.5" VerticalAlignment="Center" />
+                <CheckBox Grid.Column="1" Content="窗口置顶，始终显示在其他应用上方"
+                          IsChecked="{Binding AlwaysOnTop, Mode=TwoWay}" />
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card" Padding="20,18">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="h3" Text="数据" />
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="启动器数据目录" FontSize="12.5" />
+                  <TextBlock Text="设置、登录凭据、日志、Java 与缓存都在这里。" Classes="small" />
+                </StackPanel>
+                <Button Grid.Column="1" Classes="btn ghost" Content="打开目录"
+                        Command="{Binding OpenDataCommand}" VerticalAlignment="Center" />
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+
+        <!-- 工具 -->
+        <StackPanel Grid.Column="1" Spacing="14" IsVisible="{Binding IsToolSection}">
+          <Border Classes="card" Padding="20,18">
+            <StackPanel Spacing="14">
+              <TextBlock Classes="h3" Text="快捷入口" />
+              <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <Button Classes="btn ghost" Content="打开游戏目录" Command="{Binding OpenGameCommand}"
+                        HorizontalAlignment="Stretch" />
+                <Button Grid.Column="1" Classes="btn ghost" Content="启动器日志"
+                        Command="{Binding OpenLauncherLogCommand}" HorizontalAlignment="Stretch" />
+                <Button Grid.Row="1" Classes="btn ghost" Content="游戏日志目录"
+                        Command="{Binding OpenGameLogCommand}" HorizontalAlignment="Stretch" />
+                <Button Grid.Row="1" Grid.Column="1" Classes="btn ghost" Content="检查更新"
+                        Command="{Binding CheckUpdateCommand}" HorizontalAlignment="Stretch" />
+              </Grid>
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card" Padding="20,18">
+            <StackPanel Spacing="12">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Classes="h3" Text="诊断" />
+                <Button Grid.Column="1" Classes="btn ghost" Content="复制诊断信息" Height="28"
+                        Command="{Binding CopyDiagCommand}" />
+              </Grid>
+              <TextBlock Text="遇到启动问题时，把诊断信息发给管理员可以快速定位。不会包含登录令牌。"
+                         Classes="caption" TextWrapping="Wrap" />
+            </StackPanel>
+          </Border>
+
+          <Border Classes="card" Padding="20,18">
+            <StackPanel Spacing="12">
+              <TextBlock Classes="h3" Text="维护" />
+              <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Spacing="4">
+                  <TextBlock Text="恢复默认设置" FontSize="12.5" />
+                  <TextBlock Text="重置内存、分辨率、Java 与界面选项；账号与存档不受影响。" Classes="small" />
+                </StackPanel>
+                <Button Grid.Column="1" Classes="btn danger" Content="恢复默认"
+                        Command="{Binding ResetCommand}" VerticalAlignment="Center" Height="30" />
+              </Grid>
+            </StackPanel>
+          </Border>
+        </StackPanel>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

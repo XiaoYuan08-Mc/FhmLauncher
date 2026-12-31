@@ -1,0 +1,44 @@
+name: build-linux
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x64, arm64]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Install appimagetool (x64 only)
+        if: matrix.arch == 'x64'
+        run: |
+          curl -L -o /tmp/appimagetool https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x /tmp/appimagetool
+          cd /tmp && /tmp/appimagetool --appimage-extract >/dev/null
+          sudo mv /tmp/squashfs-root /opt/appimagetool
+          sudo ln -sf /opt/appimagetool/AppRun /usr/local/bin/appimagetool
+
+      - name: Build ${{ matrix.arch }}
+        run: |
+          chmod +x packaging/build-linux.sh
+          ./packaging/build-linux.sh ${{ matrix.arch }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FhmLauncher-linux-${{ matrix.arch }}
+          path: |
+            artifacts/FhmLauncher-linux-${{ matrix.arch }}.tar.gz
+            artifacts/FhmLauncher-linux-${{ matrix.arch }}.AppImage
+            artifacts/fhm-launcher_1.4.0_*.deb
+          if-no-files-found: warn

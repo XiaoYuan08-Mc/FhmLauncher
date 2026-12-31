@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>FhmLauncher</RootNamespace>
+    <AssemblyName>FhmLauncher</AssemblyName>
+    <Version>1.4.2</Version>
+    <FileVersion>1.4.2.0</FileVersion>
+    <AssemblyVersion>1.4.2.0</AssemblyVersion>
+    <InformationalVersion>1.4.2</InformationalVersion>
+    <Product>繁花梦启动器</Product>
+    <Company>繁花梦</Company>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <!-- 单文件、自包含：交付只有一个 exe，不依赖本机 .NET 运行时 -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\banner.jpg" />
+    <Resource Include="Assets\app-512.png" />
+    <Resource Include="Assets\app.ico" />
+    <!-- WPF 的 Popup / ToolTip 会动态加载 MSAA 桥接程序集；单文件发布时从内嵌资源供给。 -->
+    <EmbeddedResource Include="Assets\Accessibility.dll" />
+    <!-- fhm-core 的 Rust 原生库。嵌进 exe，运行时由 RustCore 的 DllImportResolver
+         释放到用户缓存目录，更新时只替换 exe 也不会丢核心。 -->
+    <EmbeddedResource Include="libs\fhm_core.dll" Condition="Exists('libs\fhm_core.dll')" LogicalName="FhmLauncher.libs.fhm_core.dll" />
+  </ItemGroup>
+
+</Project>
+
+

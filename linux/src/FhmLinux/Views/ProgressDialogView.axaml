@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="FhmLinux.Views.ProgressDialogView">
+  <Border Width="476" Background="{DynamicResource CardBgBrush}" CornerRadius="18"
+          BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1"
+          BoxShadow="0 26 70 0 #3D000000" Padding="26,24">
+    <StackPanel Spacing="16">
+      <Grid ColumnDefinitions="Auto,*">
+        <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource PrimarySoftBrush}">
+          <TextBlock Text="↓" FontSize="16" Foreground="{DynamicResource PrimaryTextBrush}"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+        <StackPanel Grid.Column="1" Margin="12,0,0,0" Spacing="3">
+          <TextBlock Text="{Binding Title}" FontSize="18" FontWeight="SemiBold" />
+          <TextBlock Text="{Binding Subtitle}" FontSize="11.5" TextWrapping="Wrap"
+                     Foreground="{DynamicResource Text3Brush}" />
+        </StackPanel>
+      </Grid>
+
+      <StackPanel Spacing="8">
+        <ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress}"
+                     IsIndeterminate="{Binding IsIndeterminate}" Height="6" />
+        <Grid ColumnDefinitions="*,Auto">
+          <TextBlock Text="{Binding Stage}" FontSize="12" FontWeight="Medium" />
+          <TextBlock Grid.Column="1" Text="{Binding Progress, StringFormat={}{0:0}%}" Classes="caption" />
+        </Grid>
+        <TextBlock Text="{Binding Detail}" FontSize="11" TextWrapping="Wrap"
+                   Foreground="{DynamicResource Text3Brush}" />
+      </StackPanel>
+
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+        <Button Classes="btn ghost" Content="取消" Command="{Binding CancelCommand}"
+                IsVisible="{Binding CanCancel}" MinWidth="76" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

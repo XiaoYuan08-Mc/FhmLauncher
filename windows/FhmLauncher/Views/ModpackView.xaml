@@ -1,0 +1,85 @@
+<UserControl x:Class="FhmLauncher.Views.ModpackView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <UserControl.Resources>
+        <Style x:Key="PackAction" TargetType="Button">
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="7" SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.86"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PackCheck" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border x:Name="box" Width="17" Height="17" CornerRadius="4"
+                                Background="{DynamicResource CardBg}" BorderBrush="{StaticResource BorderStrong}" BorderThickness="1">
+                            <Path x:Name="tick" Data="M2,6 L5.6,9.6 L12,2.6" Stroke="White"
+                                  StrokeThickness="1.7" StrokeLineJoin="Round" Visibility="Collapsed"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="box" Property="Background" Value="{StaticResource Primary}"/>
+                                <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Primary}"/>
+                                <Setter TargetName="tick" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="box" Property="BorderBrush" Value="{StaticResource Primary}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <StackPanel>
+        <Grid>
+            <TextBlock Style="{StaticResource SectionTitle}" Text="整合包" FontSize="15" VerticalAlignment="Center"/>
+            <Button x:Name="DownloadSelectedButton" HorizontalAlignment="Right" Style="{StaticResource PackAction}"
+                    Background="{StaticResource Primary}" Content="下载所选" Click="DownloadSelected_Click"/>
+        </Grid>
+
+        <StackPanel Margin="0,6,0,0">
+            <TextBlock x:Name="SelectionText" Style="{StaticResource CaptionText}" Visibility="Collapsed"/>
+            <ProgressBar x:Name="BatchBar" Style="{StaticResource SlimProgress}" Margin="0,8,0,0" Visibility="Collapsed"
+                         Minimum="0" Maximum="100"/>
+            <TextBlock x:Name="BatchText" Style="{StaticResource CaptionText}" Margin="0,6,0,0"
+                       Visibility="Collapsed" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <Border x:Name="EmptyHint" Margin="0,22,0,0">
+            <TextBlock Text="暂无整合包" Style="{StaticResource CaptionText}" HorizontalAlignment="Left"/>
+        </Border>
+        <StackPanel x:Name="ListPanel" Margin="0,12,0,0"/>
+    </StackPanel>
+</UserControl>
+

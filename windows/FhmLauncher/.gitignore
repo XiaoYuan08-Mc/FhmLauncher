@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+packages/
+*.user
+*.suo
+
+# Assets 里的 Accessibility.dll 是 WPF 单文件发布要用的内嵌资源，不要忽略

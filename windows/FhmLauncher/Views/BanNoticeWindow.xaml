@@ -1,0 +1,91 @@
+<Window x:Class="FhmLauncher.Views.BanNoticeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="封禁通知" Width="720" Height="600"
+        WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        FontFamily="Segoe UI Variable Display, Microsoft YaHei UI, Segoe UI" FontWeight="Normal">
+    <Border Margin="14" Background="{DynamicResource CardBg}" CornerRadius="18"
+            BorderBrush="{DynamicResource DialogBorder}" BorderThickness="1">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="28" ShadowDepth="3" Opacity="0.18" Color="{DynamicResource DialogShadowColor}"/>
+        </Border.Effect>
+        <Grid Margin="28,22,28,22">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <DockPanel Grid.Row="0" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <Button DockPanel.Dock="Right" Style="{StaticResource BtnPlain}" Content="✕" FontSize="14"
+                        VerticalAlignment="Top" Click="Close_Click"/>
+                <StackPanel Orientation="Horizontal">
+                    <Border Background="{StaticResource UrgentSoft}" CornerRadius="8" Padding="9,4" VerticalAlignment="Center">
+                        <TextBlock Text="已封禁" Foreground="{StaticResource Urgent}" FontSize="12" FontWeight="SemiBold"/>
+                    </Border>
+                    <TextBlock x:Name="TitleText" Text="封禁通知" FontSize="20" FontWeight="Bold"
+                               Foreground="{StaticResource Text}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </DockPanel>
+
+            <Border Grid.Row="1" Margin="0,16,0,0" Background="{StaticResource SoftBg}"
+                    BorderBrush="{StaticResource Border}" BorderThickness="1" CornerRadius="12" Padding="18,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="玩家" Foreground="{StaticResource Text3}" FontSize="12.5" Margin="0,0,18,8"/>
+                    <TextBlock x:Name="PlayerText" Grid.Row="0" Grid.Column="1" Foreground="{StaticResource Text}" FontSize="12.5" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="原因" Foreground="{StaticResource Text3}" FontSize="12.5" Margin="0,0,18,8"/>
+                    <TextBlock x:Name="ReasonText" Grid.Row="1" Grid.Column="1" Foreground="{StaticResource Urgent}" FontSize="12.5" TextWrapping="Wrap" Margin="0,0,0,8"/>
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="封禁时间" Foreground="{StaticResource Text3}" FontSize="12.5" Margin="0,0,18,8"/>
+                    <TextBlock x:Name="CreatedText" Grid.Row="2" Grid.Column="1" Foreground="{StaticResource Text}" FontSize="12.5" Margin="0,0,0,8"/>
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="到期时间" Foreground="{StaticResource Text3}" FontSize="12.5" Margin="0,0,18,0"/>
+                    <TextBlock x:Name="ExpiresText" Grid.Row="3" Grid.Column="1" Foreground="{StaticResource Text}" FontSize="12.5"/>
+                </Grid>
+            </Border>
+
+            <Border x:Name="IntroPanel" Grid.Row="2" Margin="0,12,0,0" Background="{StaticResource UrgentSoft}"
+                    CornerRadius="12" Padding="16,12">
+                <TextBlock x:Name="IntroText" Foreground="{StaticResource Text2}" FontSize="12.5"
+                           TextWrapping="Wrap" LineHeight="21"/>
+            </Border>
+
+            <Border Grid.Row="3" Margin="0,12,0,0" Background="{StaticResource PrimarySoft}"
+                    BorderBrush="{StaticResource Border}" BorderThickness="1" CornerRadius="12" Padding="16,14"
+                    VerticalAlignment="Top">
+                <StackPanel>
+                    <TextBlock Text="申诉方式" Foreground="{StaticResource Text3}" FontSize="12"/>
+                    <Border Background="{StaticResource CardBg}" BorderBrush="{StaticResource Border}" BorderThickness="1"
+                            CornerRadius="8" Padding="10,8" Margin="0,6,0,10">
+                        <TextBlock x:Name="AppealUrlText" Foreground="{StaticResource PrimaryText}" FontSize="12.5"
+                                   TextWrapping="Wrap" TextTrimming="CharacterEllipsis"/>
+                    </Border>
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="AppealButton" Style="{StaticResource BtnPrimary}" Content="前往申诉" Click="Appeal_Click"/>
+                        <Button Style="{StaticResource BtnGhost}" Content="复制封禁详情" Margin="8,0,0,0" Click="CopyAppeal_Click"/>
+                    </StackPanel>
+                    <TextBlock x:Name="AppealHint" Foreground="{StaticResource Text3}" FontSize="11.5"
+                               TextWrapping="Wrap" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <DockPanel Grid.Row="4" Margin="0,16,0,0">
+                <TextBlock x:Name="CheckedText" DockPanel.Dock="Left" Foreground="{StaticResource Text3}"
+                           FontSize="11.5" VerticalAlignment="Center"/>
+                <Button DockPanel.Dock="Right" Style="{StaticResource BtnPrimary}" Content="我知道了"
+                        HorizontalAlignment="Right" Click="Close_Click" IsDefault="True"/>
+            </DockPanel>
+        </Grid>
+    </Border>
+</Window>

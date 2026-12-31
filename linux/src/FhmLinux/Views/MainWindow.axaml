@@ -1,0 +1,190 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:FhmLinux.ViewModels"
+        xmlns:views="using:FhmLinux.Views"
+        xmlns:controls="using:FhmLinux.Controls"
+        x:Class="FhmLinux.Views.MainWindow"
+        Title="繁花梦启动器"
+        Width="1180" Height="760" MinWidth="1040" MinHeight="680"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource PageBgBrush}"
+        SystemDecorations="None"
+        KeyDown="Window_KeyDown">
+  <Window.Styles>
+    <Style Selector="Button.winbtn">
+      <Setter Property="Width" Value="40" />
+      <Setter Property="Height" Value="30" />
+      <Setter Property="Padding" Value="0" />
+      <Setter Property="CornerRadius" Value="7" />
+      <Setter Property="Background" Value="Transparent" />
+      <Setter Property="BorderThickness" Value="0" />
+      <Setter Property="Foreground" Value="{DynamicResource Text2Brush}" />
+      <Setter Property="HorizontalContentAlignment" Value="Center" />
+      <Setter Property="VerticalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.winbtn:pointerover /template/ Border#Bd">
+      <Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+    </Style>
+    <Style Selector="Button.winclose:pointerover /template/ Border#Bd">
+      <Setter Property="Background" Value="{DynamicResource RedSoftBrush}" />
+    </Style>
+  </Window.Styles>
+  <Window.DataTemplates>
+    <DataTemplate DataType="vm:HomeViewModel"><views:HomeView /></DataTemplate>
+    <DataTemplate DataType="vm:ProfileViewModel"><views:ProfileView /></DataTemplate>
+    <DataTemplate DataType="vm:ChangelogViewModel"><views:ChangelogView /></DataTemplate>
+    <DataTemplate DataType="vm:SettingsViewModel"><views:SettingsView /></DataTemplate>
+    <DataTemplate DataType="vm:AboutViewModel"><views:AboutView /></DataTemplate>
+    <DataTemplate DataType="vm:MessageDialogViewModel"><views:MessageDialogView /></DataTemplate>
+    <DataTemplate DataType="vm:LoginDialogViewModel"><views:LoginDialogView /></DataTemplate>
+    <DataTemplate DataType="vm:ProgressDialogViewModel"><views:ProgressDialogView /></DataTemplate>
+    <DataTemplate DataType="vm:JavaDialogViewModel"><views:JavaDialogView /></DataTemplate>
+    <DataTemplate DataType="vm:AppealPageViewModel"><views:AppealView /></DataTemplate>
+  </Window.DataTemplates>
+
+  <Panel>
+    <Grid ColumnDefinitions="236,*">
+      <!-- 侧栏 -->
+      <Border Grid.Column="0" Background="{DynamicResource PageBgBrush}"
+              BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="0,0,1,0">
+        <Grid RowDefinitions="52,*,Auto">
+          <Grid Grid.Row="0" Background="Transparent" PointerPressed="TitleBar_PointerPressed">
+            <StackPanel Orientation="Horizontal" Margin="18,0,0,0" VerticalAlignment="Center" Spacing="8">
+              <Border Width="26" Height="26" CornerRadius="7" ClipToBounds="True">
+                <Image Source="avares://FhmLinux/Assets/AppIcon.png" Width="26" Height="26" />
+              </Border>
+              <TextBlock Text="繁花梦" FontSize="15" FontWeight="SemiBold" />
+            </StackPanel>
+          </Grid>
+
+          <StackPanel Grid.Row="1" Margin="0,6,0,0" Spacing="1">
+            <Button Classes="nav" Classes.active="{Binding IsHomeSelected}"
+                    Command="{Binding SelectPageCommand}" CommandParameter="0">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <PathIcon Data="{StaticResource IconHome}" Width="16" Height="16"
+                          Foreground="{Binding $parent[Button].Foreground}" />
+                <TextBlock Text="主页" FontSize="13" VerticalAlignment="Center"
+                           Foreground="{Binding $parent[Button].Foreground}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="nav" Classes.active="{Binding IsProfileSelected}"
+                    Command="{Binding SelectPageCommand}" CommandParameter="1">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <PathIcon Data="{StaticResource IconUser}" Width="16" Height="16"
+                          Foreground="{Binding $parent[Button].Foreground}" />
+                <TextBlock Text="个人主页" FontSize="13" VerticalAlignment="Center"
+                           Foreground="{Binding $parent[Button].Foreground}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="nav" Classes.active="{Binding IsChangelogSelected}"
+                    Command="{Binding SelectPageCommand}" CommandParameter="2">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <PathIcon Data="{StaticResource IconChangelog}" Width="16" Height="16"
+                          Foreground="{Binding $parent[Button].Foreground}" />
+                <TextBlock Text="繁花更新日志" FontSize="13" VerticalAlignment="Center"
+                           Foreground="{Binding $parent[Button].Foreground}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="nav" Classes.active="{Binding IsAppealSelected}" Command="{Binding SelectPageCommand}" CommandParameter="5">
+              <StackPanel Orientation="Horizontal" Spacing="10"><PathIcon Data="M 2,2 L 15,2 L 15,12 L 9,12 L 5,16 L 5,12 L 2,12 Z" Width="16" Height="16" Foreground="{Binding $parent[Button].Foreground}"/><TextBlock Text="作弊封禁申诉" FontSize="13" Foreground="{Binding $parent[Button].Foreground}" VerticalAlignment="Center"/></StackPanel>
+            </Button>
+            <Button Classes="nav" Classes.active="{Binding IsSettingsSelected}"
+                    Command="{Binding SelectPageCommand}" CommandParameter="3">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <PathIcon Data="{StaticResource IconSettings}" Width="16" Height="16"
+                          Foreground="{Binding $parent[Button].Foreground}" />
+                <TextBlock Text="设置" FontSize="13" VerticalAlignment="Center"
+                           Foreground="{Binding $parent[Button].Foreground}" />
+              </StackPanel>
+            </Button>
+            <Button Classes="nav" Classes.active="{Binding IsAboutSelected}"
+                    Command="{Binding SelectPageCommand}" CommandParameter="4">
+              <StackPanel Orientation="Horizontal" Spacing="10">
+                <PathIcon Data="{StaticResource IconInfo}" Width="16" Height="16"
+                          Foreground="{Binding $parent[Button].Foreground}" />
+                <TextBlock Text="关于" FontSize="13" VerticalAlignment="Center"
+                           Foreground="{Binding $parent[Button].Foreground}" />
+              </StackPanel>
+            </Button>
+          </StackPanel>
+
+          <StackPanel Grid.Row="2" Margin="0,0,0,10" Spacing="6">
+            <Button Classes="btn plain" IsVisible="{Binding IsUpdateVisible}"
+                    Command="{Binding UpdateCommand}" HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Left" Margin="10,0" Padding="10,8"
+                    Background="{DynamicResource PrimarySoftBrush}" CornerRadius="8">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="{Binding UpdateText}" FontSize="11.5"
+                           Foreground="{DynamicResource PrimaryTextBrush}" />
+                <TextBlock Grid.Column="1" Text="›" FontSize="14"
+                           Foreground="{DynamicResource PrimaryTextBrush}" />
+              </Grid>
+            </Button>
+
+            <Button Classes="btn plain" Command="{Binding SelectPageCommand}" CommandParameter="1"
+                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
+                    Margin="10,0" Padding="8,4" Height="46" CornerRadius="8">
+              <Grid ColumnDefinitions="Auto,*,Auto">
+                <Border Width="30" Height="30" CornerRadius="7" ClipToBounds="True"
+                        Background="{DynamicResource PrimarySoftBrush}">
+                  <controls:SkinAvatar SkinPath="{Binding AvatarPath}" Width="30" Height="30" />
+                </Border>
+                <StackPanel Grid.Column="1" Margin="9,0,0,0" VerticalAlignment="Center" Spacing="0">
+                  <TextBlock Text="{Binding AccountName}" FontSize="12.5" FontWeight="Medium" />
+                  <TextBlock Text="{Binding AccountSubtitle}" FontSize="10.5"
+                             Foreground="{DynamicResource Text3Brush}" />
+                </StackPanel>
+                <TextBlock Grid.Column="2" Text="›" FontSize="14" Foreground="{DynamicResource Text3Brush}" />
+              </Grid>
+            </Button>
+            <TextBlock Text="{Binding VersionLabel}" FontSize="10.5" Margin="18,6,0,0"
+                       Foreground="{DynamicResource Text3Brush}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <!-- 内容 -->
+      <Border Grid.Column="1" Background="{DynamicResource PageBgBrush}">
+        <ContentControl Content="{Binding CurrentPage}" />
+      </Border>
+    </Grid>
+
+    <!-- Linux 无系统标题栏：顶部细条可拖动，右上角自绘窗口按钮 -->
+    <Border VerticalAlignment="Top" Height="10" Background="Transparent"
+            PointerPressed="TitleBar_PointerPressed" />
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top"
+                Margin="0,6,10,0" Spacing="2">
+      <Button Classes="winbtn" Click="Minimize_Click" ToolTip.Tip="最小化">
+        <TextBlock Text="—" FontSize="12" Foreground="{Binding $parent[Button].Foreground}" />
+      </Button>
+      <Button Classes="winbtn" Click="Maximize_Click" ToolTip.Tip="最大化 / 还原">
+        <TextBlock Text="▢" FontSize="11" Foreground="{Binding $parent[Button].Foreground}" />
+      </Button>
+      <Button Classes="winbtn winclose" Click="Close_Click" ToolTip.Tip="关闭">
+        <TextBlock Text="✕" FontSize="11" Foreground="{Binding $parent[Button].Foreground}" />
+      </Button>
+    </StackPanel>
+
+    <!-- 无边框窗口的四边与四角可拖拽缩放 -->
+    <Border VerticalAlignment="Top" Height="5" Background="Transparent" PointerPressed="ResizeTop" />
+    <Border VerticalAlignment="Bottom" Height="5" Background="Transparent" PointerPressed="ResizeBottom" />
+    <Border HorizontalAlignment="Left" Width="5" Background="Transparent" PointerPressed="ResizeLeft" />
+    <Border HorizontalAlignment="Right" Width="5" Background="Transparent" PointerPressed="ResizeRight" />
+    <Border HorizontalAlignment="Left" VerticalAlignment="Top" Width="12" Height="12" Background="Transparent" PointerPressed="ResizeTopLeft" />
+    <Border HorizontalAlignment="Right" VerticalAlignment="Top" Width="12" Height="12" Background="Transparent" PointerPressed="ResizeTopRight" />
+    <Border HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="12" Height="12" Background="Transparent" PointerPressed="ResizeBottomLeft" />
+    <Border HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="12" Height="12" Background="Transparent" PointerPressed="ResizeBottomRight" />
+
+    <!-- 弹窗遮罩 -->
+    <Border Background="{DynamicResource OverlayBrush}" IsVisible="{Binding HasDialog}">
+      <ContentControl Content="{Binding Dialog}" HorizontalAlignment="Center" VerticalAlignment="Center" />
+    </Border>
+
+    <!-- Toast -->
+    <Border IsVisible="{Binding HasToast}" VerticalAlignment="Bottom" HorizontalAlignment="Center"
+            Margin="24,0,24,26" MaxWidth="640" Background="#1B1E24" CornerRadius="10" Padding="15,9"
+            BoxShadow="0 10 30 0 #33000000">
+      <TextBlock Text="{Binding ToastText}" TextWrapping="Wrap" Foreground="#F5F6F8" FontSize="12.5" />
+    </Border>
+  </Panel>
+</Window>

@@ -1,0 +1,65 @@
+# 繁花梦客户端套件配置
+# 改完执行 /fhm reload 生效
+
+http:
+  enabled: true
+  port: 38212
+  # 如果这个端口没有直接对外，就填反向代理后的地址，例如 https://api.mcfhm.cn/fhm
+  # 启动器默认请求 http://<server-address>:38212/handshake，也可以由 api.mcfhm.cn
+  # 的 launcherHandshakeUrl 字段下发别的地址。
+  public-url: ""
+
+server-address: mcfhm.cn
+
+resource-pack:
+  enabled: true
+  file: pack.zip
+  require: false
+  prompt: "欢迎来到繁花梦，是否加载官方资源包？"
+
+# 启动器进服准入（不走客户端 mod）
+verification:
+  enabled: true
+  # 必须和启动器内置的共享密钥一致：32 字节 AES 密钥的 Base64。留空则拒绝所有票据。
+  # 换密钥后要同时重新编译启动器，否则所有玩家都会被判为“无法解密”。
+  launcher-key: ""
+  # 启动器提交票据后，多久内必须进服（秒）
+  launcher-ticket-seconds: 180
+  # API 中转轮询：插件在 FRP 后面时，外部连不到 38212，插件主动去 api.mcfhm.cn 取票据。
+  # relay-key 必须和 API 中转服务 config.json 的 launcherRelayKey 一致。
+  relay-enabled: true
+  relay-url: "https://api.mcfhm.cn"
+  relay-key: ""
+  relay-poll-seconds: 1
+  # 没有合法启动器票据时的断连公告（多行原样显示）
+  fail-notice: |
+    [繁花梦] 启动器校验失败
+    请使用繁花梦启动器启动游戏。
+    其他启动器无法完成加密校验，不能进入本服。
+
+# 进服后弹出的服务器协议
+protocol:
+  enabled: true
+  title: "繁花梦服务器协议"
+  body: |
+    1. 禁止使用任何作弊、外挂、透视、自动脚本
+    2. 禁止恶意破坏、偷窃他人建筑与物品
+    3. 禁止利用漏洞刷物品、卡服、卡副本
+    4. 服务器有权对违规行为进行封禁处理
+  accept-label: "同意并进入"
+  decline-label: "拒绝并断开"
+  # 协议窗口等待时间（秒），超时踢出
+  timeout-seconds: 60
+  timeout-notice: |
+    你没有在规定时间内同意服务器协议，已断开连接。
+    重新进服可以再次确认。
+
+# 可选客户端 mod：文件放 plugins/FHMClientKit/clientmods/ 下
+# 进服准入已经改由启动器完成，这里的 mod 只作为普通可选组件分发。
+client-mods:
+  - file: voxy.jar
+    name: Voxy
+    note: 可选，远景 LOD
+  - file: voicechat.jar
+    name: Simple Voice Chat
+    note: 可选，就近语音，版本需与服务端插件对齐

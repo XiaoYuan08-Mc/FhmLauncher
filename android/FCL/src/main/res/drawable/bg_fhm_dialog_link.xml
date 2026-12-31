@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 公告链接面板：Win AnnouncementWindow 的 PrimarySoft 底 + 12 圆角 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#EEF0FB" />
+    <corners android:radius="12dp" />
+</shape>

@@ -1,0 +1,157 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="using:FhmLinux.Controls"
+             x:Class="FhmLinux.Views.ProfileView">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel MaxWidth="900" Margin="24,30,24,44" HorizontalAlignment="Stretch" Spacing="18">
+
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="5">
+          <TextBlock Classes="h1" Text="个人主页" />
+          <TextBlock Classes="caption" Text="正版账户与你在繁花梦的记录" />
+        </StackPanel>
+        <Button Grid.Column="1" Classes="btn ghost" Content="刷新" Command="{Binding RefreshCommand}"
+                Height="30" VerticalAlignment="Center" />
+      </Grid>
+
+      <!-- 已登录 -->
+      <StackPanel IsVisible="{Binding IsLoggedIn}" Spacing="18">
+        <Border Classes="card" Padding="22">
+          <Grid ColumnDefinitions="Auto,*,Auto">
+            <Border Width="132" Height="196" Classes="sink" CornerRadius="12" ClipToBounds="True">
+              <controls:SkinPreview SkinPath="{Binding SkinPath}" Slim="{Binding IsSlim}"
+                                    Width="112" Height="176" />
+            </Border>
+
+            <StackPanel Grid.Column="1" Margin="22,4,20,0" Spacing="11" VerticalAlignment="Center">
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="{Binding Name}" FontSize="24" FontWeight="SemiBold" />
+                <Border Classes="chip" Background="{DynamicResource PrimarySoftBrush}" VerticalAlignment="Center">
+                  <TextBlock Text="正版" FontSize="10.5" Foreground="{DynamicResource PrimaryTextBrush}" />
+                </Border>
+                <Border Classes="chip" VerticalAlignment="Center">
+                  <TextBlock Text="Microsoft" FontSize="10.5" Foreground="{DynamicResource Text2Brush}" />
+                </Border>
+              </StackPanel>
+
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <TextBlock Text="{Binding Uuid}" Classes="mono" Foreground="{DynamicResource Text3Brush}" />
+                <Button Classes="btn plain" Content="复制" Command="{Binding CopyUuidCommand}"
+                        Height="20" Padding="0" FontSize="11" Foreground="{DynamicResource PrimaryTextBrush}" />
+              </StackPanel>
+
+              <Grid ColumnDefinitions="96,*,96,*" RowDefinitions="Auto,Auto" RowSpacing="9" ColumnSpacing="10"
+                    Margin="0,4,0,0">
+                <TextBlock Text="账户类型" Classes="small" />
+                <TextBlock Grid.Column="1" Text="{Binding AccountType}" FontSize="12" />
+                <TextBlock Grid.Column="2" Text="上线状态" Classes="small" />
+                <TextBlock Grid.Column="3" Text="{Binding OnlineText}" FontSize="12" />
+                <TextBlock Grid.Row="1" Text="皮肤模型" Classes="small" />
+                <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SkinVariant}" FontSize="12" />
+                <TextBlock Grid.Row="1" Grid.Column="2" Text="上次启动" Classes="small" />
+                <TextBlock Grid.Row="1" Grid.Column="3" Text="{Binding LastLaunchText}" FontSize="12" />
+              </Grid>
+            </StackPanel>
+
+            <StackPanel Grid.Column="2" Spacing="8" VerticalAlignment="Top">
+              <Button Classes="btn ghost" Content="刷新资料" Command="{Binding RefreshProfileCommand}" />
+              <Button Classes="btn plain" Content="退出登录" Command="{Binding LogoutCommand}"
+                      Foreground="{DynamicResource RedBrush}" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="12">
+          <Border Classes="card" Padding="17,15">
+            <StackPanel Spacing="6">
+              <TextBlock Text="总游玩时长" Classes="caption" />
+              <TextBlock Text="{Binding TotalText}" FontSize="22" FontWeight="SemiBold" />
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="1" Classes="card" Padding="17,15">
+            <StackPanel Spacing="6">
+              <TextBlock Text="今日" Classes="caption" />
+              <TextBlock Text="{Binding TodayText}" FontSize="22" FontWeight="SemiBold" />
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="2" Classes="card" Padding="17,15">
+            <StackPanel Spacing="6">
+              <TextBlock Text="本周" Classes="caption" />
+              <TextBlock Text="{Binding WeekText}" FontSize="22" FontWeight="SemiBold" />
+            </StackPanel>
+          </Border>
+          <Border Grid.Column="3" Classes="card" Padding="17,15">
+            <StackPanel Spacing="6">
+              <TextBlock Text="首次进服" Classes="caption" />
+              <TextBlock Text="{Binding FirstText}" FontSize="22" FontWeight="SemiBold" />
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <StackPanel Spacing="10">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="h3" Text="披风" />
+            <TextBlock Grid.Column="1" Classes="small" Text="切换后重新进入服务器生效" />
+          </Grid>
+          <ItemsControl ItemsSource="{Binding Capes}" IsVisible="{Binding HasCapes}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate>
+                <Border Classes="card" Width="176" Padding="12" Margin="0,0,10,10">
+                  <StackPanel Spacing="8">
+                    <Border Height="64" Classes="sink" CornerRadius="8" ClipToBounds="True">
+                      <Panel>
+                        <controls:LocalImage SourcePath="{Binding ImagePath}" IsVisible="{Binding HasImage}" />
+                        <TextBlock Text="披风" FontSize="12" Foreground="{DynamicResource Text3Brush}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center"
+                                   IsVisible="{Binding !HasImage}" />
+                      </Panel>
+                    </Border>
+                    <TextBlock Text="{Binding Name}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                    <Button Classes="btn ghost" Height="28" Content="{Binding ActionText}"
+                            IsEnabled="{Binding !IsActive}" Command="{Binding Command}" FontSize="11.5" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+          <Border Classes="card" Padding="16" IsVisible="{Binding NoCapes}">
+            <TextBlock Text="这个账户还没有可选的披风。" Classes="caption" />
+          </Border>
+        </StackPanel>
+
+        <Border Classes="card" Padding="18,15">
+          <Grid ColumnDefinitions="Auto,*">
+            <Border Width="32" Height="32" CornerRadius="8" Background="{DynamicResource SinkBrush}">
+              <TextBlock Text="ⓘ" FontSize="14" Foreground="{DynamicResource Text3Brush}"
+                         HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+            <TextBlock Grid.Column="1" Margin="11,0,0,0" FontSize="11.5" TextWrapping="Wrap"
+                       Foreground="{DynamicResource Text3Brush}"
+                       Text="皮肤与披风来自 Mojang 档案，启动器只在本机缓存 PNG。进服校验使用 Minecraft access token，不会上传 Microsoft 密码。" />
+          </Grid>
+        </Border>
+      </StackPanel>
+
+      <!-- 未登录 -->
+      <Border Classes="sink" Padding="44,46" CornerRadius="14" IsVisible="{Binding NotLoggedIn}">
+        <StackPanel HorizontalAlignment="Center" Spacing="12">
+          <Border Width="58" Height="58" CornerRadius="14" Background="{DynamicResource PrimarySoftBrush}">
+            <TextBlock Text="◈" FontSize="24" Foreground="{DynamicResource PrimaryTextBrush}"
+                       HorizontalAlignment="Center" VerticalAlignment="Center" />
+          </Border>
+          <TextBlock Text="登录 Microsoft 账户" FontSize="19" FontWeight="SemiBold" />
+          <TextBlock Text="登录后自动同步正版皮肤、披风与繁花梦游玩记录。登录信息只保存在本机密钥环（不可用时回退 0600 文件）。"
+                     FontSize="12" TextWrapping="Wrap" MaxWidth="380" TextAlignment="Center"
+                     Foreground="{DynamicResource Text3Brush}" />
+          <Button Classes="btn primary" Content="登录 Microsoft 账户" Command="{Binding LoginCommand}"
+                  Height="38" MinWidth="176" Margin="0,6,0,0" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

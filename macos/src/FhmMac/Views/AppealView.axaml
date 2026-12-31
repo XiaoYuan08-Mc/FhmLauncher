@@ -1,0 +1,28 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="FhmMac.Views.AppealView">
+<ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+<StackPanel MaxWidth="900" Margin="24,30,24,44" HorizontalAlignment="Stretch" Spacing="18">
+<StackPanel Spacing="6"><TextBlock Classes="h1" Text="作弊封禁申诉"/><TextBlock Classes="caption" Text="提交申诉、查看进度与审核回复"/></StackPanel>
+<Border Classes="card" Padding="20"><Grid ColumnDefinitions="*,Auto"><StackPanel Spacing="5">
+<TextBlock Text="{Binding AccountName}" FontSize="15" FontWeight="SemiBold"/>
+<TextBlock Text="申诉与当前正版账户绑定，仅自己和管理员可查看。" TextWrapping="Wrap"/>
+</StackPanel><Button Grid.Column="1" Classes="btn ghost" Content="前往登录" Command="{Binding LoginCommand}" IsVisible="{Binding !IsLoggedIn}" Margin="12,0,0,0"/></Grid></Border>
+<Border Classes="card" Padding="20"><StackPanel Spacing="12">
+<TextBlock Text="提交申诉" FontSize="17" FontWeight="SemiBold"/>
+<TextBlock Text="请说明封禁时间与经过，可附录像或截图链接。请勿填写密码、登录令牌。" TextWrapping="Wrap"/>
+<StackPanel Spacing="7" IsEnabled="{Binding CanSubmit}">
+<TextBlock Text="联系方式"/><TextBox Text="{Binding Contact}" MaxLength="120" Watermark="邮箱或 QQ"/>
+<Grid ColumnDefinitions="*,Auto"><TextBlock Text="申诉说明"/><TextBlock Grid.Column="1" Text="{Binding CharacterCount}"/></Grid>
+<TextBox Text="{Binding Message}" MaxLength="2000" Height="150" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" Watermark="请填写 10–2000 字的申诉说明"/>
+<Button Classes="btn primary" Content="提交申诉" Command="{Binding SubmitCommand}" HorizontalAlignment="Left"/>
+</StackPanel><TextBlock Text="{Binding Status}" TextWrapping="Wrap"/>
+</StackPanel></Border>
+<Grid ColumnDefinitions="*,Auto"><TextBlock Text="我的申诉" FontSize="17" FontWeight="SemiBold" VerticalAlignment="Center"/>
+<Button Grid.Column="1" Classes="btn ghost" Content="刷新进度" Command="{Binding RefreshCommand}" IsEnabled="{Binding IsAvailable}"/></Grid>
+<Border Classes="card" Padding="24" IsVisible="{Binding IsEmpty}"><TextBlock Text="{Binding EmptyText}" TextWrapping="Wrap"/></Border>
+<ItemsControl ItemsSource="{Binding Records}"><ItemsControl.ItemTemplate><DataTemplate>
+<Border Classes="card" Padding="18" Margin="0,0,0,12"><StackPanel Spacing="9">
+<Grid ColumnDefinitions="*,Auto"><TextBlock Text="{Binding State}" FontWeight="SemiBold" TextWrapping="Wrap"/><Button Grid.Column="1" Classes="btn ghost" Content="复制编号" Command="{Binding CopyCommand}"/></Grid>
+<TextBlock Text="{Binding Id}" TextWrapping="Wrap"/><TextBlock Text="{Binding At}"/>
+<SelectableTextBlock Text="{Binding Message}" TextWrapping="Wrap"/><TextBlock Text="{Binding Reply}" TextWrapping="Wrap"/>
+</StackPanel></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl>
+</StackPanel></ScrollViewer></UserControl>

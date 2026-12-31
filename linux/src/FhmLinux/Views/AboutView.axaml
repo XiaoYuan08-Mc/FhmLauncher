@@ -1,0 +1,108 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="FhmLinux.Views.AboutView">
+  <ScrollViewer VerticalScrollBarVisibility="Auto">
+    <StackPanel MaxWidth="900" Margin="24,30,24,44" HorizontalAlignment="Stretch" Spacing="18">
+      <StackPanel Spacing="5">
+        <TextBlock Classes="h1" Text="关于" />
+        <TextBlock Classes="caption" Text="繁花梦启动器 · Linux" />
+      </StackPanel>
+
+      <Border Classes="card" Padding="26,24" CornerRadius="14">
+        <Grid ColumnDefinitions="Auto,*">
+          <Border Width="64" Height="64" CornerRadius="16" ClipToBounds="True">
+            <Image Source="avares://FhmLinux/Assets/AppIcon.png" Width="64" Height="64" />
+          </Border>
+          <StackPanel Grid.Column="1" Margin="18,2,0,0" Spacing="6">
+            <StackPanel Orientation="Horizontal" Spacing="9">
+              <TextBlock Text="繁花梦启动器" FontSize="22" FontWeight="SemiBold" />
+              <Border Classes="chip" Background="{DynamicResource SinkBrush}" VerticalAlignment="Center">
+                <TextBlock Text="{Binding Version}" FontSize="10.5" Foreground="{DynamicResource Text2Brush}" />
+              </Border>
+            </StackPanel>
+            <TextBlock Text="{Binding Build}" FontSize="11.5" Foreground="{DynamicResource Text3Brush}" />
+            <TextBlock Text="{Binding McVersion}" FontSize="11.5" Foreground="{DynamicResource Text3Brush}" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Grid ColumnDefinitions="*,*,*" ColumnSpacing="12">
+        <Button Classes="card" Padding="18,16" Command="{Binding OpenSiteCommand}" HorizontalAlignment="Stretch">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="5">
+              <TextBlock Text="服务器官网" FontSize="13" FontWeight="Medium" />
+              <TextBlock Text="ds.mcfhm.cn" Classes="caption" />
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="↗" FontSize="14" Foreground="{DynamicResource Text3Brush}"
+                       VerticalAlignment="Top" />
+          </Grid>
+        </Button>
+        <Button Grid.Column="1" Classes="card" Padding="18,16" Command="{Binding OpenCommunityCommand}" HorizontalAlignment="Stretch">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="5">
+              <TextBlock Text="玩家社区" FontSize="13" FontWeight="Medium" />
+              <TextBlock Text="ss.mcfhm.cn" Classes="caption" />
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="↗" FontSize="14" Foreground="{DynamicResource Text3Brush}"
+                       VerticalAlignment="Top" />
+          </Grid>
+        </Button>
+        <Button Grid.Column="2" Classes="card" Padding="18,16" Command="{Binding OpenReleasesCommand}" HorizontalAlignment="Stretch">
+          <Grid ColumnDefinitions="*,Auto">
+            <StackPanel Spacing="5">
+              <TextBlock Text="版本发布页" FontSize="13" FontWeight="Medium" />
+              <TextBlock Text="GitHub Releases" Classes="caption" />
+            </StackPanel>
+            <TextBlock Grid.Column="1" Text="↗" FontSize="14" Foreground="{DynamicResource Text3Brush}"
+                       VerticalAlignment="Top" />
+          </Grid>
+        </Button>
+      </Grid>
+
+      <Border Classes="card" Padding="20,18">
+        <StackPanel Spacing="12">
+          <TextBlock Classes="h3" Text="运行环境" />
+          <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="9">
+            <TextBlock Text="系统" Classes="small" />
+            <TextBlock Grid.Column="1" Text="{Binding OsText}" FontSize="12" />
+            <TextBlock Grid.Row="1" Text="数据目录" Classes="small" />
+            <StackPanel Grid.Row="1" Grid.Column="1" Orientation="Horizontal" Spacing="8">
+              <TextBlock Text="{Binding DataPath}" FontSize="11.5" Classes="mono"
+                         Foreground="{DynamicResource Text2Brush}" TextTrimming="CharacterEllipsis"
+                         MaxWidth="520" />
+              <Button Classes="btn plain" Content="打开" Command="{Binding OpenDataCommand}"
+                      Height="20" Padding="0" FontSize="11" Foreground="{DynamicResource PrimaryTextBrush}" />
+            </StackPanel>
+            <TextBlock Grid.Row="2" Text="Java 运行时" Classes="small" />
+            <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding JavaPath}" FontSize="11.5"
+                       Classes="mono" Foreground="{DynamicResource Text2Brush}"
+                       TextTrimming="CharacterEllipsis" MaxWidth="620" />
+            <TextBlock Grid.Row="3" Text="内存 / 游戏" Classes="small" />
+            <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding MemoryText}" FontSize="12" />
+          </Grid>
+        </StackPanel>
+      </Border>
+
+      <Border Classes="card" Padding="20,18">
+        <StackPanel Spacing="12">
+          <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="h3" Text="诊断信息" />
+            <Button Grid.Column="1" Classes="btn ghost" Content="复制" Height="28"
+                    Command="{Binding CopyDiagCommand}" />
+          </Grid>
+          <TextBox Text="{Binding DiagnosticsText}" IsReadOnly="True" AcceptsReturn="True"
+                   TextWrapping="Wrap" Classes="flat" FontFamily="{DynamicResource MonoFont}"
+                   FontSize="11" MinHeight="150" MaxHeight="220" />
+        </StackPanel>
+      </Border>
+
+      <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center" Margin="0,2,0,0">
+        <Button Classes="btn ghost" Content="检查更新" Command="{Binding CheckUpdateCommand}" Height="30" />
+        <Button Classes="btn plain" Content="打开游戏目录" Command="{Binding OpenGameCommand}" Height="30" />
+      </StackPanel>
+
+      <TextBlock Text="© 2026 繁花梦 · 与 Mojang Studios、Microsoft 无隶属关系"
+                 Classes="small" HorizontalAlignment="Center" />
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

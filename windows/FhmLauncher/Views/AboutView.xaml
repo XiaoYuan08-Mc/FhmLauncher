@@ -1,0 +1,64 @@
+<UserControl x:Class="FhmLauncher.Views.AboutView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel>
+        <TextBlock Style="{StaticResource PageTitle}" Text="关于"/>
+
+        <Grid Margin="0,32,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="4*"/>
+                <ColumnDefinition Width="40"/>
+                <ColumnDefinition Width="6*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左：启动器信息，垂直居中于右侧列表 -->
+            <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                <Border Width="64" Height="64" CornerRadius="16" Background="{DynamicResource AppleSoft}"
+                        BorderBrush="{DynamicResource AppleBorder}" BorderThickness="1" HorizontalAlignment="Left">
+                    <Image Source="/Assets/app-512.png" Width="56" Height="56" Stretch="Uniform"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           RenderOptions.BitmapScalingMode="NearestNeighbor"/>
+                </Border>
+                <TextBlock Text="繁花梦启动器" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource Text}"
+                           Margin="0,16,0,0"/>
+                <TextBlock x:Name="VersionText" Margin="0,4,0,0" FontSize="10.5" Foreground="{StaticResource Text3}"
+                           Text="v1.0.0"/>
+
+                <StackPanel Orientation="Horizontal" Margin="0,24,0,0">
+                    <Button Style="{StaticResource BtnPrimary}" Height="34" Content="检查更新" AutomationProperties.Name="检查更新" Click="CheckUpdate_Click"/>
+                    <Button Style="{StaticResource BtnGhost}" Height="34" Content="隐私政策" AutomationProperties.Name="隐私政策" Margin="8,0,0,0"
+                            Click="Privacy_Click"/>
+                    <Button Style="{StaticResource BtnGhost}" Height="34" Content="用户协议" AutomationProperties.Name="用户协议" Margin="8,0,0,0"
+                            Click="Agreement_Click"/>
+                </StackPanel>
+                <TextBlock x:Name="UpdateHint" Style="{StaticResource CaptionText}" Margin="0,8,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <!-- 右：开源组件清单 -->
+            <StackPanel Grid.Column="2" VerticalAlignment="Top">
+                <TextBlock Style="{StaticResource SectionTitle}" Text="开源组件"/>
+
+                <ItemsControl x:Name="Components" Margin="0,8,0,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border BorderBrush="{StaticResource Hairline}" BorderThickness="0,0,0,1" Padding="0,12">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" FontSize="12.5" Foreground="{StaticResource Text}"
+                                               VerticalAlignment="Center" Text="{Binding Name}"/>
+                                    <TextBlock Grid.Column="1" Margin="16,0,0,0" HorizontalAlignment="Right" FontSize="11.5"
+                                               Foreground="{StaticResource Text3}" VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis" Text="{Binding Value}" FontWeight="Normal"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+</UserControl>
+

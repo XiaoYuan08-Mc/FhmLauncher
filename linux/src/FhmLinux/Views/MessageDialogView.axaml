@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="FhmLinux.Views.MessageDialogView">
+  <Border Width="486" Background="{DynamicResource CardBgBrush}" CornerRadius="18"
+          BorderBrush="{DynamicResource HairlineBrush}" BorderThickness="1"
+          BoxShadow="0 26 70 0 #3D000000" Padding="26,24">
+    <StackPanel Spacing="14">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <Border Width="36" Height="36" CornerRadius="10" Background="{DynamicResource PrimarySoftBrush}"
+                VerticalAlignment="Top">
+          <TextBlock Text="{Binding Glyph}" FontSize="17" FontWeight="SemiBold"
+                     Foreground="{DynamicResource PrimaryTextBrush}"
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Border>
+        <StackPanel Grid.Column="1" Margin="12,0,10,0" Spacing="3">
+          <TextBlock Text="{Binding Title}" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap" />
+          <TextBlock Text="{Binding Subtitle}" FontSize="11.5" TextWrapping="Wrap"
+                     Foreground="{DynamicResource Text3Brush}" />
+        </StackPanel>
+        <Button Grid.Column="2" Classes="iconbtn" Content="✕" Command="{Binding CloseCommand}"
+                IsVisible="{Binding ShowClose}" VerticalAlignment="Top" />
+      </Grid>
+
+      <Border Classes="chip" Background="{DynamicResource PrimarySoftBrush}" HorizontalAlignment="Left"
+              IsVisible="{Binding HasBadge}">
+        <TextBlock Text="{Binding Badge}" FontSize="10.5" Foreground="{DynamicResource PrimaryTextBrush}" />
+      </Border>
+
+      <ScrollViewer MaxHeight="300" VerticalScrollBarVisibility="Auto" IsVisible="{Binding ScrollBody}">
+        <TextBlock Text="{Binding Body}" FontSize="12.5" TextWrapping="Wrap" LineHeight="21"
+                   Foreground="{DynamicResource Text2Brush}" />
+      </ScrollViewer>
+      <TextBlock Text="{Binding Body}" FontSize="12.5" TextWrapping="Wrap" LineHeight="21"
+                 Foreground="{DynamicResource Text2Brush}" IsVisible="{Binding !ScrollBody}" />
+
+      <Button Classes="btn link" Content="{Binding LinkText}" Command="{Binding LinkCommand}"
+              HorizontalAlignment="Left" IsVisible="{Binding HasLink}" />
+
+      <Border Height="1" Background="{DynamicResource HairlineBrush}" Margin="0,2,0,0" />
+
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+        <Button Classes="btn ghost" Content="{Binding SecondaryText}" Command="{Binding SecondaryCommand}"
+                IsVisible="{Binding HasSecondary}" MinWidth="82" />
+        <Button Classes="btn primary" Content="{Binding PrimaryText}" Command="{Binding PrimaryCommand}"
+                MinWidth="96" />
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</UserControl>

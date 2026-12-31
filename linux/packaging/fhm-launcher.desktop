@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=繁花梦启动器
+Name[en]=FhmLauncher
+GenericName=Minecraft 启动器
+Comment=繁花梦 Minecraft 服务器启动器
+Comment[en]=Launcher for the FanHuaMeng Minecraft server
+Exec=fhm-launcher %U
+TryExec=fhm-launcher
+Icon=fhm-launcher
+Terminal=false
+Categories=Game;
+Keywords=Minecraft;繁花梦;FhmLauncher;
+StartupNotify=true
+StartupWMClass=FhmLinux
+X-AppImage-Version=1.4.0

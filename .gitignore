@@ -1,0 +1,29 @@
+# 构建产物
+bin/
+obj/
+artifacts/
+build/
+.gradle/
+.kotlin/
+.cxx/
+.vs/
+
+# 发布包
+*.exe
+*.apk
+*.aab
+*.ipa
+*.dmg
+
+# 签名与本地配置
+*.keystore
+*.jks
+*.pepk
+local.properties
+*.user
+*.suo
+
+# 日志与系统垃圾
+*.log
+.DS_Store
+__pycache__/
